@@ -2550,13 +2550,18 @@ fieldset {
   --bg: #eef0f2; --surface: #eef0f2; --ink: #17191c; --ink-2: #33373d;
   --muted: #555c65; --faint: #606771; --line: #ccd1d6; --line-2: #bcc3cb;
   --accent-text: #b83d09; --accent-soft: #f8e5db; --accent-line: #d18460;
-  color: var(--ink); background: var(--bg); padding-block: 80px;
-  border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line);
+  --signature-ink: linear-gradient(95deg, #6821b1 0%, #bd3e1d 58%, #795000 100%);
+  color: var(--ink); padding-block: 80px;
+  /* 2px gradient rule along the top, drawn as a background layer so the
+     bottom hairline keeps its plain colour. */
+  background: var(--signature-gradient) top / 100% 2px no-repeat, var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 :root[data-theme="light"] .writing-band {
   --bg: #181a1d; --surface: #181a1d; --ink: #f4f4f5; --ink-2: #dedee1;
   --muted: #b6b9bf; --faint: #a5aab2; --line: #383c42; --line-2: #4b515b;
   --accent-text: #fb923c; --accent-soft: #34251e; --accent-line: #9e572e;
+  --signature-ink: linear-gradient(95deg, #b67aff 0%, #ff7850 58%, #ffd477 100%);
 }
 .writing-band .sec-head { margin-bottom: 36px; }
 .writing-band .notebook { grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; }
@@ -2566,7 +2571,7 @@ fieldset {
 .writing-band .feed-item strong { font-size: 1.5rem; line-height: 1.4; }
 .writing-band .feed-item { padding-block: 24px; }
 .home > .section:last-child { padding-top: 80px; padding-bottom: 80px; }
-.home .cta { padding-top: 0; border: 0; }
+.home .cta { border: 0; }
 .home .cta h2 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); }
 @media (max-width: 1000px) {
   .writing-band .notebook { gap: 32px; grid-template-columns: minmax(0, 1fr) 260px; }
@@ -2635,16 +2640,26 @@ fieldset {
   }
 }
 
-/* A single expressive gradient moment, with quieter echoes in the hero. */
-.home .hero h1 .grad-text {
+/* Signature gradient: one full-bleed banner per page (the closing CTA), with
+   quieter gradient-ink echoes on emphasised words, stat values, section labels
+   and metric values. Buttons and links stay solid orange. */
+.home .hero h1 .grad-text,
+.stats dd.grad-text,
+.page-heading h1 em,
+.auth-shell h1 em,
+.sec-label,
+.chips-metric b {
   background-image: var(--signature-ink);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
+/* Clipped text only paints glyphs, so give the label's dash its own fill. */
+.sec-label { width: fit-content; }
+.sec-label::before { background: var(--signature-ink); }
 .scroll-progress { background: var(--signature-gradient); }
-.home .cta {
+.cta {
   overflow: hidden;
   padding: clamp(36px, 5.5vw, 68px);
   border: 0;
@@ -2652,23 +2667,23 @@ fieldset {
   background: linear-gradient(90deg, rgba(39, 10, 78, .45), rgba(39, 10, 78, .22) 52%, transparent 78%), var(--signature-gradient);
   color: #fff;
 }
-.home .cta h2 { max-width: 20ch; color: #fff; }
-.home .cta .grad-text { color: #fff; }
-.home .cta .eyebrow { color: rgba(255, 255, 255, .88); }
-.home .cta > p:not(.eyebrow) { max-width: 52ch; color: rgba(255, 255, 255, .92); }
-.home .cta .button.primary {
+.cta h2 { max-width: 20ch; color: #fff; }
+.cta .grad-text { color: #fff; }
+.cta .eyebrow { color: rgba(255, 255, 255, .88); }
+.cta p:not(.eyebrow) { max-width: 52ch; color: rgba(255, 255, 255, .92); }
+.cta .button.primary {
   border: 1px solid #fff;
   background: transparent;
   color: #fff;
 }
-.home .cta .button.primary:hover { background: #fff; color: #4b168f; }
-.home .cta .button:not(.primary) {
+.cta .button.primary:hover { background: #fff; color: #4b168f; }
+.cta .button:not(.primary) {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 @media (max-width: 700px) {
-  .home .cta {
+  .cta {
     padding: 36px 26px;
     background: linear-gradient(125deg, #5314b0 0%, #7020ce 58%, #a53b9b 100%);
   }
