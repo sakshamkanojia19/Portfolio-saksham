@@ -3,6 +3,7 @@ import { metadata as pageMeta, siteUrl } from "../../lib/site";
 import PublicationNav from "../../components/PublicationNav";
 import FeedSubscription from "../../components/FeedSubscription";
 import SubscribeBox from "../../components/SubscribeBox";
+import BreadcrumbData from "../../components/BreadcrumbData";
 export const metadata = pageMeta(
   "Follow posts and articles",
   "Get Saksham Kanojia’s AI engineering posts and articles by email or through the public RSS feed.",
@@ -45,6 +46,7 @@ export default function Subscribe() {
         </div>
         <FeedSubscription url={`${siteUrl}/feed.xml`} />
       </section>
+      <BreadcrumbData trail={[["Follow updates", "/subscribe"]]} />
     </div>
   );
 }

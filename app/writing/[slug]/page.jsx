@@ -10,6 +10,7 @@ import {
   siteUrl,
   jsonLd,
 } from "../../../lib/site";
+import BreadcrumbData from "../../../components/BreadcrumbData";
 import Markdown from "../../../components/Markdown";
 import LikeButton from "../../../components/LikeButton";
 import PostFooter, { neighbours } from "../../../components/PostFooter";
@@ -18,19 +19,13 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = await getPost(slug);
   if (!p) return {};
-  return {
-    ...pageMeta(p.title, p.excerpt, `/writing/${slug}`),
-    openGraph: {
-      title: p.title,
-      description: p.excerpt,
-      url: `/writing/${slug}`,
-      type: "article",
-      publishedTime: p.published_at,
-      modifiedTime: p.updated_at,
-      authors: ["Saksham Kanojia"],
-      tags: p.tags,
-    },
-  };
+  return pageMeta(p.title, p.excerpt, `/writing/${slug}`, {
+    type: "article",
+    publishedTime: p.published_at,
+    modifiedTime: p.updated_at,
+    authors: ["Saksham Kanojia"],
+    tags: p.tags,
+  });
 }
 export default async function Article({ params }) {
   const { slug } = await params;
@@ -106,10 +101,14 @@ export default async function Article({ params }) {
           __html: jsonLd({
             "@context": "https://schema.org",
             "@type": "BlogPosting",
+            "@id": `${siteUrl}/writing/${post.slug}#article`,
+            url: `${siteUrl}/writing/${post.slug}`,
             headline: post.title,
             description: post.excerpt,
             datePublished: post.published_at,
             dateModified: post.updated_at,
+            wordCount: post.body.split(/\s+/).filter(Boolean).length,
+            inLanguage: "en",
             ...topicData(post.tags),
             author: {
               "@type": "Person",
@@ -117,10 +116,18 @@ export default async function Article({ params }) {
               name: "Saksham Kanojia",
               url: `${siteUrl}/about`,
             },
+            publisher: { "@id": `${siteUrl}/#person` },
             mainEntityOfPage: `${siteUrl}/writing/${post.slug}`,
             image: `${siteUrl}/opengraph-image`,
+            isPartOf: { "@id": `${siteUrl}/#website` },
           }),
         }}
+      />
+      <BreadcrumbData
+        trail={[
+          ["Writing", "/writing"],
+          [post.title, `/writing/${post.slug}`],
+        ]}
       />
     </div>
   );

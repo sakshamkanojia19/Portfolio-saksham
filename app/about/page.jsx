@@ -3,35 +3,19 @@ import Link from "next/link";
 import Timeline from "../../components/home/Timeline";
 import Toolkit from "../../components/home/Toolkit";
 import SectionHead from "../../components/SectionHead";
-import { facts } from "../../lib/content";
-import { metadata as pageMeta, jsonLd, siteUrl } from "../../lib/site";
+import { facts, faq as QA } from "../../lib/content";
+import {
+  metadata as pageMeta,
+  jsonLd,
+  siteUrl,
+  RESUME,
+} from "../../lib/site";
+import BreadcrumbData from "../../components/BreadcrumbData";
 export const metadata = pageMeta(
-  "About",
-  "Meet Saksham Kanojia, a Delhi-based AI engineer building production GenAI, RAG, voice agents, and full-stack systems.",
+  "About — AI Engineer in Delhi",
+  "Saksham Kanojia is a Delhi-based AI engineer building production GenAI: an ERP used by 500 employees, LLM audits for 250+ clients, and voice agents.",
   "/about",
 );
-const QA = [
-  {
-    q: "Who is Saksham Kanojia?",
-    a: "Saksham Kanojia is an AI engineer based in Delhi, India, working on production GenAI systems at Digital Web Solutions. His work spans retrieval-augmented generation, agentic workflows, voice AI, and full-stack applications.",
-    link: ["/about#experience", "See the experience"],
-  },
-  {
-    q: "What has he built?",
-    a: "His projects include Nexus, a real-time voice RAG assistant, and CollabDocs, a permission-aware collaborative document workspace. The case studies explain their architecture, decisions, and reported results.",
-    link: ["/projects", "Read the case studies"],
-  },
-  {
-    q: "Is he available for roles and freelance work?",
-    a: "Yes. Saksham is open to AI engineering roles and select freelance projects involving RAG assistants, voice systems, workflow automation, and AI product development.",
-    link: ["/work-with-me", "Share a role or project"],
-  },
-  {
-    q: "Where does he share engineering knowledge?",
-    a: "He publishes short posts with quick thoughts and updates, and longer technical articles on building AI systems. Both are public and can be followed by email or RSS.",
-    link: ["/posts", "Read the posts"],
-  },
-];
 export default function About() {
   return (
     <div className="container">
@@ -47,18 +31,32 @@ export default function About() {
             workflows, and real-time voice.
           </p>
           <p>
+            At Digital Web Solutions I’m building the company’s in-house
+            enterprise management system (ERP), used daily by 500 employees.
+            I built the daily LLM audits that score the health of 250+ client
+            accounts, and I’m building AI voice agents that hold calls in
+            Hinglish and English.
+          </p>
+          <p>
             I like owning a problem through the whole journey: understanding the
             workflow, choosing the architecture, shipping, and making it better
             once people use it.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="/resume.docx" download>
-              Download resume ↓
+            <a className="button primary" href={RESUME.pdf} target="_blank" rel="noopener noreferrer">
+              View resume ↗
+            </a>
+            <a className="button ghost" href={RESUME.pdf} download={RESUME.pdfName}>
+              Download PDF ↓
             </a>
             <Link className="button ghost" href="/work-with-me">
               Work with me
             </Link>
           </div>
+          <p className="resume-formats">
+            Need a Word file for an application form?{" "}
+            <a href={RESUME.docx} download={RESUME.docxName}>Download .docx</a>
+          </p>
         </div>
         <figure className="card portrait">
           <Image
@@ -66,7 +64,7 @@ export default function About() {
             alt="Saksham Kanojia"
             width={400}
             height={500}
-            priority
+            preload
           />
           <figcaption>
             {facts.slice(1, 4).map(([k, v]) => (
@@ -152,6 +150,7 @@ export default function About() {
           }),
         }}
       />
+      <BreadcrumbData trail={[["About", "/about"]]} />
     </div>
   );
 }

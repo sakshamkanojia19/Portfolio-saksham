@@ -6,6 +6,7 @@ import { postPath } from "../../lib/publication.mjs";
 import PublicationNav from "../../components/PublicationNav";
 import NoteCard from "../../components/NoteCard";
 import SubscribeBox from "../../components/SubscribeBox";
+import BreadcrumbData from "../../components/BreadcrumbData";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
@@ -134,6 +135,7 @@ export default async function Posts({ searchParams }) {
           }),
         }}
       />
+      <BreadcrumbData trail={[["Posts", "/posts"]]} />
     </div>
   );
 }

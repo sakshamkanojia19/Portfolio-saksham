@@ -4,7 +4,7 @@ import Backdrop from "../components/Backdrop";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Interactions from "../components/motion/Interactions";
-import { siteUrl, jsonLd } from "../lib/site";
+import { siteUrl, jsonLd, OG_DEFAULTS, RSS_ALTERNATE } from "../lib/site";
 import { profile, summary } from "../lib/content";
 
 // Self-hosted at build time: visitors' browsers never contact Google Fonts.
@@ -23,16 +23,11 @@ export const metadata = {
     template: "%s | Saksham Kanojia",
   },
   description:
-    "AI engineer building production RAG, agentic workflows, and real-time voice systems. Case studies with architecture and benchmarks, plus short posts and articles.",
+    "Saksham Kanojia is an AI engineer in Delhi building production RAG, AI agents, and real-time voice AI. Case studies, posts, and technical articles.",
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: "Saksham Kanojia",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
-  },
+  alternates: { canonical: "/", types: RSS_ALTERNATE },
+  openGraph: OG_DEFAULTS,
   twitter: { card: "summary_large_image" },
   robots: { maxImagePreview: "large", maxSnippet: -1, maxVideoPreview: -1 },
   icons: { icon: "/SK9.png", apple: "/SK9.png" },
@@ -115,11 +110,17 @@ export default function RootLayout({ children }) {
                 recognizedBy: { "@type": "Organization", name: "Oracle" },
               },
               knowsAbout: [
+                "Generative AI",
                 "Retrieval-Augmented Generation",
-                "Voice AI",
                 "AI Agents",
+                "Agentic workflows",
+                "Voice AI",
+                "Speech recognition and text-to-speech",
                 "Large Language Models",
+                "LLM evaluation",
+                "Enterprise resource planning (ERP) systems",
                 "FastAPI",
+                "Next.js",
                 "Full-stack development",
               ],
             }),

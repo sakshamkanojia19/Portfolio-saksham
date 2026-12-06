@@ -7,6 +7,7 @@ import {
   experience,
   facts,
   summary,
+  faq,
 } from "../../lib/content";
 export const dynamic = "force-dynamic";
 
@@ -41,8 +42,12 @@ export async function GET() {
       (e) => `- ${e.role}, ${e.company} (${e.period}): ${e.impact.join("; ")}.`,
     ),
     "",
+    "## FAQ",
+    "",
+    ...faq.flatMap(({ q, a }) => [`### ${q}`, "", a, ""]),
     "## Pages",
     "",
+    `- [Full profile for AI assistants](${siteUrl}/llms-full.txt): every case study, role, and skill in one file`,
     `- [About](${siteUrl}/about): background, experience, toolkit, and quick answers`,
     `- [Work with me](${siteUrl}/work-with-me): services and contact for roles or freelance projects`,
     `- [Short posts](${siteUrl}/posts): quick engineering notes`,

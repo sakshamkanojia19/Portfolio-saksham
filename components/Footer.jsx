@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { profile } from "../lib/content";
+import { RESUME } from "../lib/site";
 
 const COLUMNS = [
   [
@@ -62,8 +63,8 @@ export default function Footer() {
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn ↗
           </a>
-          <a href="/resume.docx" download>
-            Resume ↓
+          <a href={RESUME.pdf} target="_blank" rel="noopener noreferrer">
+            Resume ↗
           </a>
         </div>
       </div>

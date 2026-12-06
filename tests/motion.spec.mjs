@@ -17,7 +17,7 @@ test("statistics count to their published values and hero has scroll depth", asy
     const number = parseInt(value, 10);
     return number > 0 && number < 250;
   }))).toBe(true);
-  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["~1s", "250+", "5+"]);
+  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["500", "250+", "~1s"]);
   await expect(page.locator('[data-count-running="true"]')).toHaveCount(0);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(100);
@@ -32,7 +32,7 @@ test("reduced motion shows final numbers with no parallax", async ({ page }) => 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".hero")).toHaveAttribute("data-parallax", "false");
-  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["~1s", "250+", "5+"]);
+  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["500", "250+", "~1s"]);
   await expect(page.locator('[data-count-running="true"]')).toHaveCount(0);
   await expect(page.locator(".scroll-progress")).toBeHidden();
 });
@@ -42,7 +42,7 @@ test("content and final statistics remain available without JavaScript", async (
   const page = await context.newPage();
   await page.goto("http://localhost:3100/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["~1s", "250+", "5+"]);
+  await expect(page.locator('.count-up > [aria-hidden="true"]')).toHaveText(["500", "250+", "~1s"]);
   await expect(page.locator(".project").first()).toHaveCSS("opacity", "1");
   await context.close();
 });

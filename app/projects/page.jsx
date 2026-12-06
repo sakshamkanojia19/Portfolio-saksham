@@ -1,9 +1,10 @@
 import { projects } from "../../lib/content";
 import { metadata as pageMeta, jsonLd, siteUrl } from "../../lib/site";
 import ProjectCard from "../../components/ProjectCard";
+import BreadcrumbData from "../../components/BreadcrumbData";
 export const metadata = pageMeta(
-  "Projects",
-  "AI engineering case studies with architecture and benchmarks: real-time voice with Nexus, permission-aware RAG with CollabDocs, and agentic workflows.",
+  "AI Engineering Projects & Case Studies",
+  "AI engineering case studies by Saksham Kanojia: real-time voice RAG (Nexus), permission-aware RAG (CollabDocs), and agentic workflows.",
   "/projects",
 );
 export default function Projects() {
@@ -15,8 +16,9 @@ export default function Projects() {
           Ideas, <em>made useful.</em>
         </h1>
         <p>
-          The systems I’ve built, the problems behind them, and the decisions
-          that shaped the result.
+          AI engineering case studies: the voice AI, RAG, and agent systems
+          I’ve built, the problems behind them, and the decisions that shaped
+          the result.
         </p>
       </div>
       <div className="project-grid page-projects">
@@ -48,6 +50,7 @@ export default function Projects() {
           }),
         }}
       />
+      <BreadcrumbData trail={[["Projects", "/projects"]]} />
     </div>
   );
 }

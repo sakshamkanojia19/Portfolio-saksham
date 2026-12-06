@@ -30,3 +30,9 @@ playwright-report
 
 
 resume-use.txt
+
+# Private context for AI tools and personal resume drafts (contain personal
+# details). The public resume served by the site lives in public/resume.pdf and .docx.
+memory.md
+/Saksham-Kanojia-*.docx
+/Saksham-Kanojia-*.pdf

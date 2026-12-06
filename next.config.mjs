@@ -10,6 +10,8 @@ const config = {
         permanent: true,
       },
       { source: "/ai-pov", destination: "/writing", permanent: true },
+      // One canonical contact page instead of two identical ones.
+      { source: "/contact", destination: "/work-with-me", permanent: true },
       { source: "/exploring", destination: "/about#toolkit", permanent: true },
     ];
   },

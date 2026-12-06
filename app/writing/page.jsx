@@ -3,9 +3,10 @@ import { getPosts } from "../../lib/posts";
 import { metadata as pageMeta } from "../../lib/site";
 import WritingList from "../../components/WritingList";
 import PublicationNav from "../../components/PublicationNav";
+import BreadcrumbData from "../../components/BreadcrumbData";
 export const dynamic = "force-dynamic";
 export const metadata = pageMeta(
-  "Writing",
+  "Articles on AI Engineering",
   "Engineering notes from Saksham Kanojia on production AI, retrieval, voice agents, and building useful systems.",
   "/writing",
 );
@@ -22,8 +23,9 @@ export default async function Writing() {
           <em>Write it down.</em>
         </h1>
         <p>
-          Notes on the decisions, bugs, and small discoveries behind building
-          AI systems in the real world.
+          Technical articles on the decisions, bugs, and small discoveries
+          behind building AI systems in the real world: RAG, voice agents, and
+          agentic workflows.
         </p>
       </div>
       <PublicationNav current="writing" />
@@ -47,6 +49,7 @@ export default async function Writing() {
           </Link>
         </section>
       )}
+      <BreadcrumbData trail={[["Writing", "/writing"]]} />
     </div>
   );
 }

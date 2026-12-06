@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { projects } from "../../../lib/content";
 import { projectPresentation } from "../../../lib/project-presentation";
 import ProjectPreview from "../../../components/ProjectPreview";
-import { metadata as pageMeta, jsonLd, siteUrl } from "../../../lib/site";
+import {
+  metadata as pageMeta,
+  jsonLd,
+  siteUrl,
+} from "../../../lib/site";
+import BreadcrumbData from "../../../components/BreadcrumbData";
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -103,18 +108,34 @@ export default async function Project({ params }) {
         dangerouslySetInnerHTML={{
           __html: jsonLd({
             "@context": "https://schema.org",
-            "@type": "CreativeWork",
+            // Projects with public code are described as source code, so the
+            // repository and languages are machine-readable.
+            "@type": p.repository ? "SoftwareSourceCode" : "CreativeWork",
             "@id": `${siteUrl}/projects/${p.slug}#work`,
             name: p.name,
             headline: p.title,
-            description: p.summary,
+            description: `${p.summary} ${p.problem}`,
             url: `${siteUrl}/projects/${p.slug}`,
-            keywords: p.stack.join(", "),
+            keywords: [p.category, ...p.stack].join(", "),
             author: { "@id": `${siteUrl}/#person` },
-            ...(p.repository && { sameAs: p.repository }),
+            creator: { "@id": `${siteUrl}/#person` },
+            inLanguage: "en",
+            ...(p.repository && {
+              codeRepository: p.repository,
+              programmingLanguage: p.stack,
+              sameAs: p.repository,
+            }),
+            ...(p.link && { workExample: { "@type": "WebSite", url: p.link } }),
+            ...(overview?.image && { image: `${siteUrl}${overview.image}` }),
             isPartOf: { "@id": `${siteUrl}/#website` },
           }),
         }}
+      />
+      <BreadcrumbData
+        trail={[
+          ["Projects", "/projects"],
+          [p.name, `/projects/${p.slug}`],
+        ]}
       />
     </div>
   );

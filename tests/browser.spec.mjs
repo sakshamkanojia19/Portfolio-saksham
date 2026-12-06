@@ -16,7 +16,6 @@ test("public routes render, navigation works, and metadata exists without client
     "/projects/medical-rag-chatbot",
     "/about",
     "/work-with-me",
-    "/contact",
     "/writing",
     "/posts",
     "/subscribe",
@@ -152,9 +151,32 @@ test("SEO endpoints, old redirects, resume, and missing pages", async ({
   expect(feed.headers()["content-type"]).toContain("application/rss+xml");
   expect((await request.get("/opengraph-image")).status()).toBe(200);
   expect((await request.get("/resume.docx")).status()).toBe(200);
+  const resumePdf = await request.get("/resume.pdf");
+  expect(resumePdf.status()).toBe(200);
+  expect(resumePdf.headers()["content-type"]).toContain("application/pdf");
   const old = await request.get("/skills", { maxRedirects: 0 });
   expect(old.status()).toBe(308);
   expect(old.headers().location).toBe("/about#toolkit");
+  const contact = await request.get("/contact", { maxRedirects: 0 });
+  expect(contact.status()).toBe(308);
+  expect(contact.headers().location).toBe("/work-with-me");
+  expect(await sitemap.text()).not.toContain("/contact");
+  const llms = await request.get("/llms.txt");
+  expect(llms.status()).toBe(200);
+  expect(await llms.text()).toContain("## FAQ");
+  const full = await request.get("/llms-full.txt");
+  expect(full.status()).toBe(200);
+  expect(full.headers()["content-type"]).toContain("text/plain");
+  expect(await full.text()).toContain("Endpointing that considers the sentence");
+  // Inner pages keep the layout's OG image, site name, and RSS link even
+  // though they set their own Open Graph title (Next merges shallowly).
+  for (const path of ["/about", "/projects/nexus", "/work-with-me"]) {
+    const html = await (await request.get(path)).text();
+    expect(html, path).toMatch(/property="og:image"/);
+    expect(html, path).toMatch(/property="og:site_name" content="Saksham Kanojia"/);
+    expect(html, path).toMatch(/type="application\/rss\+xml"/);
+    expect(html, path).toContain('"@type":"BreadcrumbList"');
+  }
   expect((await request.get("/does-not-exist")).status()).toBe(404);
   expect((await request.get("/writing/unpublished")).status()).toBe(404);
   expect((await request.get("/posts/unpublished")).status()).toBe(404);
@@ -201,7 +223,6 @@ test("public pages never link to or describe the private publishing area", async
     "/projects/nexus",
     "/about",
     "/work-with-me",
-    "/contact",
     "/writing",
     "/posts",
     "/subscribe",

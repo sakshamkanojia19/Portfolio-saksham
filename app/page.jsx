@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile, projects } from "../lib/content";
 import { getPosts } from "../lib/posts";
-import { dateLabel, readingTime } from "../lib/site";
+import { dateLabel, readingTime, RESUME } from "../lib/site";
 import { postPath, plainSummary } from "../lib/publication.mjs";
 import HeroField from "../components/home/HeroField";
 import RotatingText from "../components/home/RotatingText";
@@ -15,15 +15,15 @@ import { HeroMotion, HeroLayer } from "../components/motion/HeroMotion";
 export const dynamic = "force-dynamic";
 
 const BUILDING = [
-  "enterprise voice agents",
+  "an enterprise ERP",
+  "Hinglish voice agents",
   "permission-aware RAG",
   "agentic workflows",
-  "internal SaaS platforms",
 ];
 const STATS = [
-  ["~1s", "time to first token in Nexus voice"],
+  ["500", "daily users of the in-house ERP I work on"],
   ["250+", "clients covered by daily LLM audits"],
-  ["5+", "internal SaaS platforms shipped"],
+  ["~1s", "time to first token in Nexus voice"],
 ];
 
 function excerptOf(post) {
@@ -53,9 +53,10 @@ export default async function Home() {
                 AI Engineer · RAG · Voice agents · Agentic workflows
               </p>
               <p className="hero-lede">
-                I build AI-native products and automation systems with LLMs,
-                RAG pipelines, and scalable SaaS — engineered end to end and
-                measured in production.
+                I build production AI systems with LLMs, RAG, and voice — from
+                an in-house ERP used daily by 500 employees to daily LLM audits
+                across 250+ clients. Engineered end to end and measured in
+                production.
               </p>
               <p className="hero-building">
                 <span aria-hidden="true">&gt; </span>currently building{" "}
@@ -76,7 +77,7 @@ export default async function Home() {
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                   LinkedIn
                 </a>
-                <a href="/resume.docx" download>Resume</a>
+                <a href={RESUME.pdf} target="_blank" rel="noopener noreferrer">Resume</a>
                 <span>{profile.location}</span>
               </p>
             </div>
@@ -87,7 +88,7 @@ export default async function Home() {
                 alt="Portrait of Saksham Kanojia"
                 width={340}
                 height={340}
-                priority
+                preload
               />
             </HeroLayer>
           </div>
